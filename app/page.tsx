@@ -65,35 +65,24 @@
 // }
 
 
-export default async function Home() {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+import Link from "next/link";
 
-  let data: any = null;
-  let error: string | null = null;
-
-  try {
-    const res = await fetch(`${apiUrl}/health`, { cache: "no-store" });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    data = await res.json();
-  } catch (e: any) {
-    error = e.message ?? "Failed to fetch";
-  }
-
+export default function Home() {
   return (
     <main className="min-h-screen p-8">
       <h1 className="text-2xl font-bold">Helpdesk Web</h1>
+      <p className="mt-2 text-gray-400">
+        Welcome. Use the links below.
+      </p>
 
-      <div className="mt-6 rounded-lg border p-4">
-        <h2 className="font-semibold">API Health</h2>
-
-        {error ? (
-          <p className="mt-2 text-red-600">Error: {error}</p>
-        ) : (
-          <pre className="mt-2 overflow-auto text-sm">
-            {JSON.stringify(data, null, 2)}
-          </pre>
-        )}
+      <div className="mt-6 flex gap-3">
+        <Link className="rounded border px-3 py-2" href="/register">Register</Link>
+        <Link className="rounded border px-3 py-2" href="/login">Login</Link>
+        <Link className="rounded border px-3 py-2" href="/dashboard">Dashboard</Link>
       </div>
     </main>
   );
 }
+
+
+
